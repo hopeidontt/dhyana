@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dhyana, in five movements</title>
+<meta name="description" content="Five true things, in her own words.">
+<meta property="og:title" content="Dhyana, in five movements">
+<meta property="og:description" content="Five true things, in her own words.">
+<meta name="theme-color" content="#0e0c0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@400&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0c0b; --ink-2:#171412; --paper:#efe6da; --paper-dim:#a79e93;
+  --wine:#b0201f; --wine-deep:#5a0f12; --ember:#d9a25b;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Inter Tight", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--paper);-webkit-font-smoothing:antialiased;scroll-behavior:auto}
+body{font-family:var(--sans);font-weight:300;overflow-x:hidden;cursor:none}
+@media (hover:none){body{cursor:auto}}
+::selection{background:var(--wine);color:var(--paper)}
+a{color:inherit}
+
+/* grain */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--paper);pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease)}
+.cur.big{width:56px;height:56px;margin:-28px 0 0 -28px}
+.cur-label{position:fixed;left:0;top:0;pointer-events:none;z-index:101;font:400 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+.cur.big + .cur-label{opacity:1}
+@media (hover:none){.cur,.cur-label{display:none}}
+
+/* rail */
+.rail{position:fixed;right:clamp(14px,2.4vw,32px);top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:14px;font:400 10px/1 var(--mono);letter-spacing:.1em;color:var(--paper-dim);opacity:0;transition:opacity .8s}
+.rail.on{opacity:1}
+.rail a{text-decoration:none;display:flex;align-items:center;gap:10px;justify-content:flex-end;cursor:none}
+.rail a i{display:block;width:14px;height:1px;background:currentColor;transition:width .6s var(--ease),background .4s}
+.rail a.act{color:var(--paper)} .rail a.act i{width:34px;background:var(--wine)}
+@media (max-width:700px){.rail{display:none}}
+
+.label{font:400 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim)}
+.label b{color:var(--wine);font-weight:400}
+
+/* ---------- reveal utilities ---------- */
+.line{display:block;overflow:hidden;padding-bottom:.06em}
+.line > span{display:inline-block;transform:translateY(110%);transition:transform 1.4s var(--ease)}
+.in .line > span{transform:none}
+.fade{opacity:0;transform:translateY(24px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.in .fade,.fade.in{opacity:1;transform:none}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(20px,3vw,40px)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start}
+.hero-mid{display:flex;flex-direction:column;justify-content:center}
+.name{font-family:var(--serif);font-weight:400;font-size:clamp(72px,24vw,360px);line-height:.82;letter-spacing:-.035em;display:flex}
+.name .ch{display:inline-block;overflow:hidden;padding:0 .01em .08em}
+.name .ch span{display:inline-block;transform:translateY(105%) rotate(6deg);transform-origin:left bottom;transition:transform 1.6s var(--ease)}
+.loaded .name .ch span{transform:none}
+.name .ch:nth-child(2) span,.name .ch:nth-child(5) span{font-style:italic}
+.deva{font-family:"Tiro Devanagari Hindi",serif;color:var(--wine);font-size:clamp(22px,3vw,40px);margin:0 0 clamp(8px,1.5vw,18px) .3vw;opacity:0;filter:blur(10px);transition:opacity 1.6s ease .2s,filter 1.6s ease .2s}
+.loaded .deva{opacity:1;filter:none}
+.defn{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-top:clamp(20px,4vw,56px)}
+.defn p{grid-column:1 / span 5;font-family:var(--serif);font-size:clamp(20px,2.1vw,30px);line-height:1.25;opacity:0;transform:translateY(20px);transition:all 1.4s var(--ease) 1.1s}
+.loaded .defn p{opacity:1;transform:none}
+.defn em{color:var(--paper-dim)}
+.strike{position:relative;white-space:nowrap}
+.strike::after{content:"";position:absolute;left:-2%;top:55%;height:2px;width:0;background:var(--wine);transition:width .9s var(--ease) 2.6s}
+.loaded .strike::after{width:104%}
+.correction{display:inline-block;font-style:italic;color:var(--wine);transform:translateY(8px);opacity:0;transition:all 1s var(--ease) 3.3s}
+.loaded .correction{opacity:1;transform:none}
+@media (max-width:800px){.defn p{grid-column:1/-1}}
+.hero-bot{display:flex;justify-content:space-between;align-items:flex-end;opacity:0;transition:opacity 1.2s 3.8s}
+.loaded .hero-bot{opacity:1}
+.scrollcue{display:flex;align-items:center;gap:12px}
+.scrollcue i{display:block;width:1px;height:46px;background:linear-gradient(var(--paper),transparent);animation:cue 2.4s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- MOVEMENT shared ---------- */
+.mv{position:relative;padding:clamp(90px,14vw,200px) clamp(20px,6vw,90px)}
+.mv-head{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:end;margin-bottom:clamp(40px,6vw,90px)}
+.numeral{grid-column:1/span 2;font-family:var(--serif);font-style:italic;font-size:clamp(40px,6vw,90px);line-height:1;color:var(--wine)}
+.mv-title{grid-column:3/span 10;font-family:var(--serif);font-weight:400;font-size:clamp(54px,10vw,170px);line-height:.9;letter-spacing:-.03em}
+.mv-title .quote{font-size:max(11px,.16em);vertical-align:top;color:var(--paper-dim);font-family:var(--mono);letter-spacing:.1em;margin-left:.4em;position:relative;top:.5em}
+.mv-body{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.lede{grid-column:3/span 6;font-family:var(--serif);font-size:clamp(24px,2.8vw,42px);line-height:1.18}
+.lede em{color:var(--ember)}
+.aside{grid-column:10/span 3;align-self:end;font-size:15px;line-height:1.6;color:var(--paper-dim)}
+@media (max-width:800px){.numeral{grid-column:1/-1}.mv-title{grid-column:1/-1}.lede,.aside{grid-column:1/-1}}
+
+/* I. EXTROVERT */
+#extrovert{min-height:120vh;overflow:hidden}
+.room{position:absolute;inset:0;pointer-events:none;z-index:0}
+.room span{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--serif);color:var(--paper);will-change:transform;opacity:.0;transition:opacity 1.6s}
+#extrovert.in .room span{opacity:var(--o)}
+.room span.it{font-style:italic}
+.room span.w{color:var(--wine)}
+#extrovert .mv-head,#extrovert .mv-body{position:relative;z-index:2}
+#extrovert .mv-body::before{content:"";position:absolute;left:10%;top:-40%;width:70%;height:180%;background:radial-gradient(closest-side,rgba(14,12,11,.85),transparent);z-index:-1;pointer-events:none}
+.hint{margin-top:40px;grid-column:3/span 6}
+
+/* II. POEMS */
+#poems{background:var(--paper);color:var(--ink)}
+#poems .label{color:#6d645b}
+#poems .mv-title .quote{color:#6d645b}
+.poem-wrap{grid-column:3/span 7;position:relative}
+.poem{font-family:var(--serif);font-size:clamp(22px,2.6vw,38px);line-height:1.35;min-height:12em}
+.poem .stanza{margin-bottom:1em}
+.poem .c{opacity:0;filter:blur(6px);transition:opacity .5s,filter .7s}
+.poem .c.on{opacity:1;filter:none}
+.poem .caret{display:inline-block;width:2px;height:.95em;background:var(--wine);vertical-align:-.1em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.poem .em{font-style:italic;color:var(--wine)}
+.margin-note{grid-column:10/span 3;font-family:var(--mono);font-size:11px;letter-spacing:.06em;line-height:1.7;color:#6d645b;align-self:start;position:sticky;top:30vh}
+.yours{margin-top:1.6em;border-top:1px solid #cfc3b4;padding-top:1.2em;opacity:0;transition:opacity 1.2s}
+.yours.on{opacity:1}
+.yours .label{display:block;margin-bottom:.8em}
+.yours [contenteditable]{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,38px);line-height:1.35;outline:none;min-height:1.4em;cursor:text;color:var(--wine-deep)}
+.yours [contenteditable]:empty::before{content:attr(data-ph);color:#b3a797}
+@media (max-width:800px){.poem-wrap,.margin-note{grid-column:1/-1}.margin-note{position:static}}
+
+/* III. CRYBABY */
+#crybaby{min-height:130vh;overflow:hidden;background:radial-gradient(120% 80% at 50% 100%,#13202a 0%,var(--ink) 60%)}
+#pond{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#crybaby .mv-head,#crybaby .mv-body{position:relative;z-index:2;pointer-events:none}
+.annot{position:relative;display:inline-block}
+.annot .over{position:absolute;left:0;bottom:92%;font-family:var(--serif);font-style:italic;font-size:.28em;letter-spacing:0;color:#8fb3c9;white-space:nowrap;opacity:0;transform:translateY(10px) rotate(-3deg);transition:all 1.2s var(--ease) .9s}
+#crybaby.in .annot .over{opacity:1;transform:rotate(-3deg)}
+.annot .x{position:relative}
+.annot .x::after{content:"";position:absolute;left:0;top:52%;height:.06em;width:0;background:#8fb3c9;transition:width 1s var(--ease) .5s}
+#crybaby.in .annot .x::after{width:100%}
+.tally{position:absolute;left:clamp(20px,6vw,90px);bottom:clamp(30px,5vw,60px);z-index:2;font:400 11px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7e98a8}
+.tally b{font-weight:400;color:var(--paper);font-size:14px}
+
+/* IV. GORGEOUS */
+#gorgeous{padding-bottom:0}
+.exhibit{height:260vh;position:relative}
+.exhibit-stick{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.frame{position:relative;width:min(72vh,86vw);aspect-ratio:1;clip-path:inset(var(--ci,42%) var(--ci,42%) var(--ci,42%) var(--ci,42%) round var(--cr,50%))}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(var(--sc,1.35));filter:grayscale(var(--gs,1)) contrast(1.05);transition:filter .2s}
+.frame::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 45%,transparent 50%,rgba(14,12,11,.55));pointer-events:none}
+.ex-cap{position:absolute;left:clamp(20px,6vw,90px);bottom:clamp(24px,4vw,50px);max-width:340px;opacity:var(--capo,0);transform:translateY(calc((1 - var(--capo,0)) * 20px))}
+.ex-cap .t{font-family:var(--serif);font-size:clamp(26px,3vw,44px);line-height:1.1;margin:.4em 0}
+.ex-cap .t em{color:var(--ember)}
+.ex-cap{text-shadow:0 2px 24px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.6)}
+.ex-cap p{color:var(--paper-dim);font-size:14px;line-height:1.6}
+.ex-fig{position:absolute;right:clamp(20px,6vw,90px);top:clamp(24px,4vw,50px);text-align:right;opacity:var(--capo,0)}
+.ex-word{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:var(--serif);font-style:italic;font-size:clamp(70px,16vw,280px);letter-spacing:-.03em;color:var(--paper);mix-blend-mode:difference;opacity:var(--wo,1);transform:scale(var(--ws,1))}
+@media (max-width:700px){.ex-cap{right:20px}.ex-fig{display:none}}
+
+/* V. FOODIE */
+#foodie{background:var(--ink-2)}
+.menu{grid-column:3/span 8;border:1px solid #3a332e;padding:clamp(28px,5vw,70px);position:relative}
+.menu::before{content:"";position:absolute;inset:6px;border:1px solid #2a2420;pointer-events:none}
+.menu-head{text-align:center;margin-bottom:clamp(30px,5vw,60px)}
+.menu-head h3{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(34px,4.5vw,64px);line-height:1}
+.menu-head .label{margin-top:14px;display:block}
+.course{display:grid;grid-template-columns:110px 1fr auto;gap:20px;align-items:baseline;padding:22px 0;border-top:1px solid #2a2420;position:relative;cursor:none}
+.course:last-child{border-bottom:1px solid #2a2420}
+.course .k{font:400 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim)}
+.course .d{font-family:var(--serif);font-size:clamp(21px,2.2vw,31px);line-height:1.2;transition:transform .7s var(--ease),color .4s}
+.course .d small{display:block;font-family:var(--sans);font-size:13px;color:var(--paper-dim);margin-top:6px;max-height:0;opacity:0;overflow:hidden;transition:all .7s var(--ease)}
+.course .p{font:400 11px/1.4 var(--mono);color:var(--ember);letter-spacing:.06em;text-align:right;max-width:140px}
+.course::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--wine);transition:width .9s var(--ease)}
+.course:hover::after,.course.open::after{width:100%}
+.course:hover .d,.course.open .d{transform:translateX(10px);color:#fff}
+.course:hover .d small,.course.open .d small{max-height:60px;opacity:1}
+.course{opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.menu.in .course{opacity:1;transform:none}
+.menu-foot{text-align:center;margin-top:clamp(30px,4vw,50px);font-family:var(--serif);font-style:italic;color:var(--paper-dim);font-size:18px}
+@media (max-width:800px){.menu{grid-column:1/-1}.course{grid-template-columns:1fr;gap:6px}.course .p{text-align:left;max-width:none}}
+
+/* OUTRO */
+.outro{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3vw,40px);padding-top:clamp(100px,14vw,200px)}
+.outro h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,9vw,150px);line-height:.92;letter-spacing:-.03em;max-width:14ch}
+.outro h2 em{color:var(--wine)}
+.credits{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:end;margin-top:60px}
+.credits .c1{grid-column:1/span 5;font-size:15px;line-height:1.7;color:var(--paper-dim)}
+.credits .c1 b{color:var(--paper);font-weight:400}
+.credits .c2{grid-column:9/span 4;text-align:right}
+.again{background:none;border:1px solid #3a332e;color:var(--paper);font:400 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:16px 22px;border-radius:40px;cursor:none;transition:background .4s,color .4s,border-color .4s}
+.again:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+@media (max-width:800px){.credits .c1,.credits .c2{grid-column:1/-1;text-align:left}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div><div class="cur-label" aria-hidden="true"></div>
+
+<nav class="rail" aria-label="Movements">
+  <a href="#extrovert" data-s="extrovert">I <i></i></a>
+  <a href="#poems" data-s="poems">II <i></i></a>
+  <a href="#crybaby" data-s="crybaby">III <i></i></a>
+  <a href="#gorgeous" data-s="gorgeous">IV <i></i></a>
+  <a href="#foodie" data-s="foodie">V <i></i></a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-top">
+    <span class="label">A portrait in five movements</span>
+    <span class="label">No. 001 &mdash; <b>Dec 2026</b></span>
+  </div>
+  <div class="hero-mid">
+    <div class="deva">ध्यान</div>
+    <h1 class="name" aria-label="Dhyana">
+      <span class="ch"><span>D</span></span><span class="ch"><span>h</span></span><span class="ch"><span>y</span></span><span class="ch"><span>a</span></span><span class="ch"><span>n</span></span><span class="ch"><span>a</span></span>
+    </h1>
+    <div class="defn">
+      <p><em>dhyāna (n.), Sanskrit</em> &mdash; meditation; deep attention; <span class="strike">a perfect stillness</span> <span class="correction">&mdash; well. Two out of three.</span></p>
+    </div>
+  </div>
+  <div class="hero-bot">
+    <span class="label">Five true things,<br>in her own words</span>
+    <span class="scrollcue label"><i></i>Scroll</span>
+  </div>
+</header>
+
+<!-- I -->
+<section class="mv" id="extrovert" data-cursor="lean in">
+  <div class="room" aria-hidden="true"></div>
+  <div class="mv-head">
+    <div class="numeral">i.</div>
+    <h2 class="mv-title"><span class="line"><span>Extrovert<span class="quote">&ldquo;her words&rdquo;</span></span></span></h2>
+  </div>
+  <div class="mv-body">
+    <p class="lede fade">She doesn&rsquo;t enter a room so much as <em>rearrange</em> it. Strangers become regulars. Regulars become lifers.</p>
+    <p class="aside fade">Move around this page. Everything here drifts toward you, which is roughly what it&rsquo;s like standing next to her at a party.</p>
+  </div>
+</section>
+
+<!-- II -->
+<section class="mv" id="poems">
+  <div class="mv-head">
+    <div class="numeral">ii.</div>
+    <h2 class="mv-title"><span class="line"><span>Likes writing poems<span class="quote">&ldquo;her words&rdquo;</span></span></span></h2>
+  </div>
+  <div class="mv-body">
+    <div class="poem-wrap">
+      <div class="poem" id="poem" aria-label="A poem"></div>
+      <div class="yours" id="yours">
+        <span class="label">Your line. The poet always gets the last word.</span>
+        <div contenteditable="true" spellcheck="false" id="yourline" data-ph="tap here and write&hellip;"></div>
+      </div>
+    </div>
+    <aside class="margin-note fade">
+      Margin note &mdash;<br><br>
+      A poem for a poet, from something that learned to write by reading poets.
+      It knows this is a risky move. It went ahead anyway.
+    </aside>
+  </div>
+</section>
+
+<!-- III -->
+<section class="mv" id="crybaby" data-cursor="tap">
+  <canvas id="pond" aria-hidden="true"></canvas>
+  <div class="mv-head">
+    <div class="numeral" style="color:#8fb3c9">iii.</div>
+    <h2 class="mv-title"><span class="line" style="padding-top:.5em;margin-top:-.5em"><span><span class="annot"><span class="over">(at films, at ads, at dogs, at a really good dal)</span><span class="x">Occasionally</span></span> crybaby</span></span></h2>
+  </div>
+  <div class="mv-body">
+    <p class="lede fade">She feels everything at full volume, and that&rsquo;s the <em style="color:#8fb3c9">same setting</em> that makes her laugh the loudest in the room.</p>
+    <p class="aside fade">Tap anywhere on the water. Nobody&rsquo;s counting. (We are counting.)</p>
+  </div>
+  <div class="tally">Tears shed on this page: <b id="tears">0</b></div>
+</section>
+
+<!-- IV -->
+<section class="mv" id="gorgeous" style="padding-left:0;padding-right:0">
+  <div class="mv-head" style="padding:0 clamp(20px,6vw,90px)">
+    <div class="numeral">iv.</div>
+    <h2 class="mv-title"><span class="line"><span>Gorgeous<span class="quote">&ldquo;her words &mdash; and accurate&rdquo;</span></span></span></h2>
+  </div>
+  <div class="exhibit" id="exhibit">
+    <div class="exhibit-stick">
+      <div class="frame" id="frame"><img src="dhyana.jpg" alt="Dhyana in a red dress, laughing, one hand in her hair"></div>
+      <div class="ex-word" id="exword">Exhibit A</div>
+      <div class="ex-fig label">Fig. 1<br>Mid-laugh. Red.<br>Entirely unbothered.</div>
+      <div class="ex-cap">
+        <span class="label">The evidence</span>
+        <div class="t">The brief said &ldquo;gorgeous.&rdquo; <em>The brief undersold it.</em></div>
+        <p>No further questions, your honour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- V -->
+<section class="mv" id="foodie">
+  <div class="mv-head">
+    <div class="numeral">v.</div>
+    <h2 class="mv-title"><span class="line"><span>Foodie<span class="quote">&ldquo;her words&rdquo;</span></span></span></h2>
+  </div>
+  <div class="mv-body">
+    <div class="menu" id="menu">
+      <div class="menu-head">
+        <span class="label">Tonight&rsquo;s tasting menu</span>
+        <h3>Chez Dhyana</h3>
+        <span class="label">Six courses &middot; no substitutions &middot; she will order for the table</span>
+      </div>
+      <div class="course" data-cursor="taste"><span class="k">Amuse</span><span class="d">Whatever&rsquo;s on your plate<small>She&rsquo;s already asked. You already said yes.</small></span><span class="p">paired with: one quick bite</span></div>
+      <div class="course" data-cursor="taste"><span class="k">First</span><span class="d">Pani puri, eaten standing up<small>Against all advice, in one bite, in the good shirt.</small></span><span class="p">paired with: the street</span></div>
+      <div class="course" data-cursor="taste"><span class="k">Second</span><span class="d">The place you&rsquo;ve never heard of<small>She&rsquo;s been twice. She knows the owner&rsquo;s cousin.</small></span><span class="p">paired with: gossip</span></div>
+      <div class="course" data-cursor="taste"><span class="k">Main</span><span class="d">&ldquo;Let&rsquo;s get one of everything and share&rdquo;<small>It is not a question. It has never been a question.</small></span><span class="p">paired with: zero regrets</span></div>
+      <div class="course" data-cursor="taste"><span class="k">Dessert</span><span class="d">Yes.<small>That&rsquo;s the whole course. Dessert is always yes.</small></span><span class="p">paired with: a second spoon</span></div>
+      <div class="course" data-cursor="taste"><span class="k">Digestif</span><span class="d">A six-minute voice note reviewing all of the above<small>Ratings out of ten. Some out of eleven.</small></span><span class="p">market price: one good story</span></div>
+      <div class="menu-foot">Service is never included. She tips in compliments.</div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTRO -->
+<footer class="outro">
+  <h2 class="fade">That&rsquo;s five. There are obviously <em>more.</em></h2>
+  <div class="credits">
+    <p class="c1 fade">Designed, written and built from scratch by <b>Claude Code</b>, for <b>Dhyana</b>, by way of <b>Mihir</b>. Every word, line and animation on this page was made in one sitting. No templates were harmed.</p>
+    <div class="c2 fade"><button class="again" id="again" data-cursor="again">Play it again &uarr;</button></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(hover: none)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* --- load --- */
+addEventListener('load', () => requestAnimationFrame(() => document.body.classList.add('loaded')));
+setTimeout(() => document.body.classList.add('loaded'), 1800);
+
+/* --- cursor --- */
+const cur = $('.cur'), curL = $('.cur-label');
+let mx = innerWidth/2, my = innerHeight/2, cx = mx, cy = my;
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, {passive:true});
+function hoverTarget(e){
+  const t = e.target.closest && e.target.closest('[data-cursor]');
+  const big = t && (t.classList.contains('course') || t.id === 'again' || t.id==='crybaby');
+  cur.classList.toggle('big', !!big);
+  curL.textContent = big ? t.dataset.cursor : '';
+}
+addEventListener('pointerover', hoverTarget);
+
+/* --- reveals --- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); } }), {threshold:.18});
+$$('.mv, .fade, .menu, .mv-head').forEach(el => io.observe(el));
+// headings use .line spans inside .mv-head
+const menuIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { $$('.course').forEach((c,i)=> c.style.transitionDelay = (i*0.12+.2)+'s'); }
+}), {threshold:.2});
+menuIO.observe($('#menu'));
+$$('.course').forEach(c => c.addEventListener('click', () => { if (touch) c.classList.toggle('open'); }));
+
+/* --- rail --- */
+const rail = $('.rail');
+const secs = ['extrovert','poems','crybaby','gorgeous','foodie'].map(id => document.getElementById(id));
+function railUpdate(){
+  rail.classList.toggle('on', scrollY > innerHeight*.6);
+  let act = null; const mid = innerHeight*.5;
+  secs.forEach(s => { const r = s.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) act = s.id; });
+  $$('.rail a').forEach(a => a.classList.toggle('act', a.dataset.s === act));
+  rail.style.color = act === 'poems' ? '#6d645b' : '';
+}
+
+/* --- I. the room leans in --- */
+const phrases = ['hi!','wait, come here','tell me everything','okay but listen','you HAVE to meet','one more round','who is that','omg','I love her','voice note · 4:12','hiii','same table?','already friends','save me a seat','she knows everyone','how do you two know each other','story time','group photo!','we were strangers an hour ago','text me','add me','see you tomorrow?','obsessed','dance?','haha','no WAY','the aux, please','plus one','come with'];
+const room = $('.room'), ext = $('#extrovert');
+const bodies = [];
+function buildRoom(){
+  room.innerHTML = ''; bodies.length = 0;
+  const W = ext.offsetWidth, H = ext.offsetHeight;
+  const n = Math.round(Math.min(60, Math.max(26, W*H/26000)));
+  for (let i=0;i<n;i++){
+    const s = document.createElement('span');
+    s.textContent = phrases[i % phrases.length];
+    const size = 13 + Math.pow(Math.random(),2.2)*34;
+    s.style.fontSize = size + 'px';
+    if (Math.random() < .4) s.classList.add('it');
+    if (Math.random() < .12) s.classList.add('w');
+    s.style.setProperty('--o', (0.12 + Math.random()*0.3).toFixed(2));
+    room.appendChild(s);
+    const hx = Math.random()*W, hy = Math.random()*H;
+    bodies.push({el:s, hx, hy, x:hx, y:hy, vx:0, vy:0, ph:Math.random()*6.28, sp:.3+Math.random()*.7, depth:.3+size/47});
+  }
+}
+let ax = -9999, ay = -9999, autoT = 0;
+ext.addEventListener('pointermove', e => { const r = ext.getBoundingClientRect(); ax = e.clientX - r.left; ay = e.clientY - r.top; autoT = performance.now(); });
+ext.addEventListener('pointerleave', () => { ax = ay = -9999; });
+function stepRoom(t){
+  const r = ext.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  let tx = ax, ty = ay;
+  if (touch || performance.now() - autoT > 4000) { // wander on its own when idle
+    tx = r.width*(.5 + .32*Math.sin(t/3100)); ty = r.height*(.5 + .3*Math.sin(t/2300+1));
+  }
+  for (const b of bodies){
+    const ox = b.hx + Math.sin(t/1000*b.sp + b.ph)*14, oy = b.hy + Math.cos(t/1300*b.sp + b.ph)*10;
+    let fx = (ox - b.x)*.012, fy = (oy - b.y)*.012;
+    const dx = tx - b.x, dy = ty - b.y, d = Math.hypot(dx,dy);
+    if (d < 520 && d > 30){ const f = (1 - d/520) * 1.15 * b.depth; fx += dx/d*f; fy += dy/d*f; }
+    if (d <= 60){ fx -= dx/(d||1)*.8; fy -= dy/(d||1)*.8; }
+    b.vx = (b.vx + fx)*.86; b.vy = (b.vy + fy)*.86;
+    b.x += b.vx; b.y += b.vy;
+    const tilt = Math.max(-12, Math.min(12, b.vx*2.2));
+    b.el.style.transform = `translate3d(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px,0) rotate(${tilt.toFixed(1)}deg)`;
+  }
+}
+
+/* --- II. poem --- */
+const stanzas = [
+  ["They asked me to describe you","in five small words,","as if you were a lunch order,","as if a monsoon","could be summarised as “wet.”"],
+  ["So here is what I gather:","you are loud the way bells are loud,","on purpose, and for everyone.","You cry at the right things.","You eat like it’s a love language,","because it is."],
+  ["And when the room finally goes quiet,","you are the one","who writes it down."]
+];
+const poemEl = $('#poem'); const chars = [];
+stanzas.forEach((st, si) => {
+  const sd = document.createElement('div'); sd.className = 'stanza';
+  st.forEach((ln, li) => {
+    const ld = document.createElement('div');
+    const em = (si===2 && li===2);
+    if (em) ld.className = 'em';
+    [...ln].forEach(ch => { const c = document.createElement('span'); c.className='c'; c.textContent = ch; ld.appendChild(c); chars.push(c); });
+    sd.appendChild(ld);
+  });
+  poemEl.appendChild(sd);
+});
+const caret = document.createElement('span'); caret.className = 'caret';
+let typed = false;
+new IntersectionObserver((es, o) => es.forEach(e => {
+  if (!e.isIntersecting || typed) return; typed = true; o.disconnect();
+  if (reduce){ chars.forEach(c=>c.classList.add('on')); $('#yours').classList.add('on'); return; }
+  let i = 0;
+  const tick = () => {
+    const burst = 1 + (Math.random()<.3 ? 1:0);
+    for (let k=0;k<burst && i<chars.length;k++,i++){ chars[i].classList.add('on'); chars[i].after(caret); }
+    if (i < chars.length){
+      const ch = chars[i-1].textContent;
+      const delay = /[.,:”]/.test(ch) ? 260 : (chars[i].parentNode !== chars[i-1].parentNode ? 340 : 26 + Math.random()*40);
+      setTimeout(tick, delay);
+    } else { setTimeout(()=>{ caret.remove(); $('#yours').classList.add('on'); }, 900); }
+  };
+  tick();
+}), {threshold:.35}).observe(poemEl);
+const yl = $('#yourline');
+try { yl.textContent = localStorage.getItem('dhyana-line') || ''; } catch(e){}
+yl.addEventListener('input', () => { try { localStorage.setItem('dhyana-line', yl.textContent); } catch(e){} });
+
+/* --- III. pond --- */
+const cv = $('#pond'), cx2 = cv.getContext('2d'), cry = $('#crybaby');
+let dpr = Math.min(2, devicePixelRatio||1), PW, PH;
+const ripples = [], drops = [];
+let tears = 0;
+function sizePond(){ PW = cry.offsetWidth; PH = cry.offsetHeight; cv.width = PW*dpr; cv.height = PH*dpr; cx2.setTransform(dpr,0,0,dpr,0,0); }
+function horizon(){ return PH*.42; }
+function addDrop(x, y){
+  const hy = horizon(); const ty = Math.max(y, hy + 20);
+  drops.push({x, y: ty - Math.min(260, ty*.6), ty, v:0});
+}
+cry.addEventListener('pointerdown', e => { const r = cry.getBoundingClientRect(); addDrop(e.clientX - r.left, e.clientY - r.top); });
+let lastAuto = 0;
+function stepPond(t){
+  const r = cry.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  cx2.clearRect(0,0,PW,PH);
+  const hy = horizon();
+  // ambient drop now and then
+  if (cry.classList.contains('in') && t - lastAuto > 2600){ lastAuto = t; addDrop(PW*(.15+Math.random()*.7), hy + 40 + Math.random()*(PH-hy-80)); }
+  // faint surface lines
+  cx2.strokeStyle = 'rgba(143,179,201,.05)'; cx2.lineWidth = 1;
+  for (let i=0;i<18;i++){ const yy = hy + Math.pow(i/18,1.8)*(PH-hy); cx2.beginPath(); cx2.moveTo(0,yy); cx2.lineTo(PW,yy); cx2.stroke(); }
+  for (let i=drops.length-1;i>=0;i--){
+    const d = drops[i]; d.v += .55; d.y += d.v;
+    cx2.fillStyle = 'rgba(200,225,240,.85)';
+    cx2.beginPath(); cx2.ellipse(d.x, d.y, 2.2, 4.5, 0, 0, Math.PI*2); cx2.fill();
+    cx2.strokeStyle = 'rgba(200,225,240,.25)'; cx2.beginPath(); cx2.moveTo(d.x, d.y-4); cx2.lineTo(d.x, d.y-4-d.v*2); cx2.stroke();
+    if (d.y >= d.ty){ drops.splice(i,1); ripples.push({x:d.x, y:d.ty, r:0, a:1}); tears++; $('#tears').textContent = tears; }
+  }
+  for (let i=ripples.length-1;i>=0;i--){
+    const p = ripples[i]; p.r += 1.6; p.a *= .985;
+    const persp = .18 + .5*((p.y-hy)/(PH-hy));
+    for (let k=0;k<3;k++){
+      const rr = p.r - k*22; if (rr <= 0) continue;
+      cx2.strokeStyle = `rgba(143,179,201,${(p.a*(1-k*.3)*.7).toFixed(3)})`;
+      cx2.lineWidth = 1.2;
+      cx2.beginPath(); cx2.ellipse(p.x, p.y, rr, rr*persp, 0, 0, Math.PI*2); cx2.stroke();
+    }
+    if (p.a < .02) ripples.splice(i,1);
+  }
+}
+
+/* --- IV. exhibit (scroll-scrubbed) --- */
+const exhibit = $('#exhibit'), frame = $('#frame'), exword = $('#exword'), stick = $('.exhibit-stick');
+const clamp = (v,a,b)=>Math.max(a,Math.min(b,v)), ease = x => 1 - Math.pow(1-x,3);
+function stepExhibit(){
+  const r = exhibit.getBoundingClientRect();
+  const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+  const a = ease(clamp(p/.55,0,1));
+  frame.style.setProperty('--ci', (42*(1-a)).toFixed(2)+'%');
+  frame.style.setProperty('--cr', (50*(1-a)+2*a).toFixed(2)+'%');
+  frame.style.setProperty('--sc', (1.35 - .35*a).toFixed(3));
+  frame.style.setProperty('--gs', (1 - ease(clamp((p-.35)/.3,0,1))).toFixed(3));
+  exword.style.setProperty('--wo', (1 - ease(clamp((p-.2)/.35,0,1))).toFixed(3));
+  exword.style.setProperty('--ws', (1 + .25*a).toFixed(3));
+  stick.style.setProperty('--capo', ease(clamp((p-.62)/.25,0,1)).toFixed(3));
+}
+
+/* --- loop --- */
+function loop(t){
+  cx += (mx - cx)*.2; cy += (my - cy)*.2;
+  cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+  curL.style.transform = `translate3d(${cx}px,${cy}px,0) translate(-50%,-50%)`;
+  if (!reduce) stepRoom(t);
+  stepPond(t);
+  stepExhibit();
+  railUpdate();
+  requestAnimationFrame(loop);
+}
+function resize(){ buildRoom(); sizePond(); }
+addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 150); });
+resize();
+if (reduce) bodies.forEach(b => b.el.style.transform = `translate3d(${b.hx}px,${b.hy}px,0)`);
+requestAnimationFrame(loop);
+
+/* --- again --- */
+$('#again').addEventListener('click', () => {
+  document.body.classList.remove('loaded');
+  window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
+  setTimeout(() => document.body.classList.add('loaded'), 900);
+});
+})();
+</script>
+</body>
+</html>
