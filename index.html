@@ -73,7 +73,7 @@ html.dark .grain{mix-blend-mode:screen;opacity:.12}
 .scrub .w{opacity:.12;transition:opacity .25s linear}
 .scrub em{font-style:italic;color:var(--accent)}
 .n1 .after{margin-top:40px;font-size:16px;color:var(--mute);max-width:36ch;line-height:1.6}
-.tags{position:relative;height:min(46vh,380px);margin-top:clamp(30px,5vw,60px);border-top:1px dashed var(--line);touch-action:none}
+.tags{position:relative;height:min(46vh,380px);margin-top:clamp(30px,5vw,60px);border-top:1px dashed var(--line)}
 .tags .hint{position:absolute;right:0;top:12px}
 .tag{position:absolute;top:0;left:0;width:150px;border-radius:10px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.05),0 10px 30px -12px rgba(40,30,20,.35);overflow:hidden;cursor:grab;user-select:none;touch-action:none;opacity:0}
 .tag:active{cursor:grabbing}
@@ -471,13 +471,17 @@ stanzas.forEach((st, si) => {
   });
   poemEl.appendChild(sd);
 });
-let poemStarted = false;
-new IntersectionObserver((es,o) => es.forEach(e => {
-  if (!e.isIntersecting || poemStarted) return; poemStarted = true; o.disconnect();
-  let t = 0;
-  pw.forEach(w => { setTimeout(() => w.el.classList.add('on'), reduce ? 0 : t); t += w.stanzaEnd ? 900 : w.end ? 380 : 120; });
-  setTimeout(() => $('#yours').classList.add('on'), reduce ? 0 : t + 600);
-}), {threshold:.3}).observe(poemEl);
+// Poem reveals word by word as you scroll: starts when its top reaches 85% of the screen,
+// finishes when its last line reaches 70%. Words stay revealed once shown.
+let poemShown = 0;
+function stepPoem(){
+  if (poemShown >= pw.length) return;
+  const r = poemEl.getBoundingClientRect(), vh = innerHeight;
+  const p = reduce ? 1 : clamp((vh*.85 - r.top) / (r.height + vh*.15), 0, 1);
+  const upto = Math.round(p * pw.length);
+  while (poemShown < upto){ pw[poemShown++].el.classList.add('on'); }
+  if (poemShown >= pw.length) setTimeout(() => $('#yours').classList.add('on'), 500);
+}
 const yl = $('#yourline');
 try { yl.textContent = localStorage.getItem('dhyana-line') || ''; } catch(e){}
 yl.addEventListener('input', () => { try { localStorage.setItem('dhyana-line', yl.textContent); } catch(e){} });
@@ -541,7 +545,7 @@ function stepPaper(t){
 function loop(t){
   if (lenis) lenis.raf(t);
   if (!reduce) stepName(t);
-  stepBg(); stepScrub(); stepPhoto(); stepPaper(t);
+  stepBg(); stepScrub(); stepPoem(); stepPhoto(); stepPaper(t);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
